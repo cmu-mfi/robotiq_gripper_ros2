@@ -212,11 +212,38 @@
     </joint>
   </xacro:macro>
 
+  <!-- Virtual frame at the top rotary pivot of the finger pad (the physical
+       pivot connecting the inner knuckle to the inner finger piece). The finger
+       linkage is an exact parallelogram: crank length 100 mm, coupler 19.05 mm,
+       so this frame stays world-parallel and sits 19.05 mm from the
+       inner_finger frame on the same rigid coupler. -->
+  <xacro:macro name="finger_pad_top" params="prefix fingerprefix">
+    <link name="${prefix}${fingerprefix}_finger_pad_top">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <mass value="1e-09" />
+        <inertia ixx="1e-12" iyy="1e-12" izz="1e-12" ixy="0.0" ixz="0.0" iyz="0.0" />
+      </inertial>
+    </link>
+  </xacro:macro>
+
+  <xacro:macro name="finger_pad_top_joint" params="prefix fingerprefix">
+    <joint name="${prefix}${fingerprefix}_finger_pad_top_joint" type="revolute">
+      <origin xyz="0 0.0999754015893473 -0.0022185253820702" rpy="-0.725 0 0" />
+      <parent link="${prefix}${fingerprefix}_inner_knuckle" />
+      <child link="${prefix}${fingerprefix}_finger_pad_top" />
+      <axis xyz="1 0 0" />
+      <limit lower="-0.8757" upper="0.8757" velocity="2.0" effort="1000" />
+      <mimic joint="${prefix}finger_joint" multiplier="1" offset="0" />
+    </joint>
+  </xacro:macro>
+
   <xacro:macro name="finger_joints" params="prefix fingerprefix reflect">
     <xacro:outer_finger_joint prefix="${prefix}" fingerprefix="${fingerprefix}"/>
     <xacro:inner_knuckle_joint prefix="${prefix}" fingerprefix="${fingerprefix}" reflect="${reflect}"/>
     <xacro:inner_finger_joint prefix="${prefix}" fingerprefix="${fingerprefix}"/>
     <xacro:inner_finger_pad_joint prefix="${prefix}" fingerprefix="${fingerprefix}"/>
+    <xacro:finger_pad_top_joint prefix="${prefix}" fingerprefix="${fingerprefix}"/>
   </xacro:macro>
 
   <xacro:macro name="finger_links" params="prefix fingerprefix stroke">
@@ -225,5 +252,6 @@
     <xacro:inner_finger prefix="${prefix}" fingerprefix="${fingerprefix}" stroke="${stroke}"/>
     <xacro:inner_finger_pad prefix="${prefix}" fingerprefix="${fingerprefix}"/>
     <xacro:inner_knuckle prefix="${prefix}" fingerprefix="${fingerprefix}" stroke="${stroke}"/>
+    <xacro:finger_pad_top prefix="${prefix}" fingerprefix="${fingerprefix}"/>
   </xacro:macro>
 </robot>

@@ -308,5 +308,44 @@
             <mimic joint="${prefix}robotiq_85_left_knuckle_joint" />
             <limit lower="0.0" upper="0.8" velocity="0.5" effort="50" />
         </joint>
+
+        <!-- Virtual frame at the top rotary pivot of the finger pad (the physical
+             pivot connecting the inner knuckle to the finger-tip piece). The finger
+             linkage is an exact parallelogram: crank length 57.15 mm, coupler
+             19.05 mm, so this frame stays world-parallel and sits 19.05 mm from
+             the finger_tip frame on the same rigid coupler. -->
+        <link name="${prefix}robotiq_85_left_finger_pad_top_link">
+            <inertial>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <mass value="1e-09" />
+                <inertia ixx="1e-12" iyy="1e-12" izz="1e-12" ixy="0.0" ixz="0.0" iyz="0.0" />
+            </inertial>
+        </link>
+
+        <joint name="${prefix}robotiq_85_left_finger_pad_top_joint" type="revolute">
+            <parent link="${prefix}robotiq_85_left_inner_knuckle_link" />
+            <child link="${prefix}robotiq_85_left_finger_pad_top_link" />
+            <axis xyz="0 -1 0" />
+            <origin xyz="0.03715750 0.0 0.04342168" rpy="0 0 0" />
+            <mimic joint="${prefix}robotiq_85_left_knuckle_joint" multiplier="-1" />
+            <limit lower="-0.8" upper="0.0" velocity="0.5" effort="50" />
+        </joint>
+
+        <link name="${prefix}robotiq_85_right_finger_pad_top_link">
+            <inertial>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <mass value="1e-09" />
+                <inertia ixx="1e-12" iyy="1e-12" izz="1e-12" ixy="0.0" ixz="0.0" iyz="0.0" />
+            </inertial>
+        </link>
+
+        <joint name="${prefix}robotiq_85_right_finger_pad_top_joint" type="revolute">
+            <parent link="${prefix}robotiq_85_right_inner_knuckle_link" />
+            <child link="${prefix}robotiq_85_right_finger_pad_top_link" />
+            <axis xyz="0 -1 0" />
+            <origin xyz="-0.03715750 0.0 0.04342168" rpy="0 0 0" />
+            <mimic joint="${prefix}robotiq_85_left_knuckle_joint" multiplier="1" />
+            <limit lower="0.0" upper="0.8" velocity="0.5" effort="50" />
+        </joint>
     </xacro:macro>
 </robot>
